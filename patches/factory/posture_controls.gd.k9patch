@@ -1,0 +1,63 @@
+@@ 16 0
++var _k9_active := false
++var k9_down := Button.new()
+@@ 41 0
++	k9_down.text = "趴下"
++	k9_down.accessibility_name = "趴下"
++	k9_down.visible = false
++	k9_down.toggle_mode = true
++	k9_down.button_group = group
++	Face.new().mount(k9_down, &"lie", true)
++	k9_down.custom_minimum_size.y = 56
++	k9_down.pressed.connect(_lie_down)
++	row.add_child(k9_down)
+@@ 81 0
++	if Actor.Body.K9.no_feet(player.body): return Actor.Posture.CROUCHING
+@@ 87 1
++		var label: String = option[2]
++		if option[0] == Actor.Posture.SUPINE and Actor.Body.K9.active(player.body):
++			label = "趴下" if _toggle_down() else "爬行"
++		buttons[option[0]].tooltip_text = label
++		buttons[option[0]].accessibility_name = label
++		buttons[option[0]].text = label if device.using_touch or inactive_up else "%s  %s" % [shortcut, label]
+@@ 95 0
++func _lie_down() -> void:
++	player.k9_lie_down()
++	_show_posture(player.posture)
++
++# Keep the original two rows. With free feet the crawl button doubles as prone.
++func _toggle_down() -> bool:
++	return (Actor.Body.K9.active(player.body) and not Actor.Body.K9.no_feet(player.body)
++		and player.posture == Actor.Posture.SUPINE and not player.k9_prone)
++
+@@ 96 0
++	var hind := Actor.Body.K9.no_feet(player.body)
++	var crawling := Actor.Body.K9.active(player.body)
++	if k9_down.visible != hind or crawling != _k9_active:
++		_k9_active = crawling
++		k9_down.visible = hind
++		buttons[Actor.Posture.STANDING].visible = not hind
++		_labels()
++		_show_posture(player.posture)
++	k9_down.disabled = not Actor.Body.K9.can_lie_down(player)
+@@ 101 0
++	if player.k9_prone:
++		buttons[Actor.Posture.SUPINE].disabled = not player.can_request_posture(Actor.Posture.SUPINE)
++	elif _toggle_down():
++		buttons[Actor.Posture.SUPINE].disabled = k9_down.disabled
+@@ 133 1
++			if pose == Actor.Posture.SUPINE and player.posture == pose and not player.k9_prone and Actor.Body.K9.active(player.body):
++				player.k9_lie_down()
++			else:
++				player.set_posture(pose)
+@@ 142 0
++	if value == Actor.Posture.SUPINE and _toggle_down():
++		_lie_down()
++		return
+@@ 146 2
++	if device.using_gamepad or Actor.Body.K9.active(player.body): _labels()
++	var down := k9_down.visible and player.k9_prone
++	k9_down.set_pressed_no_signal(down)
+@@ 149 2
++		buttons[pose].set_pressed_no_signal(pose == value and not down)
++	active_line.follow(k9_down if down else buttons[value])

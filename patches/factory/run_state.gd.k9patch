@@ -1,0 +1,18 @@
+@@ 1 0
++const K9Save = preload("res://mods/k9/save_codec.gd")
+@@ 76 0
++	if Terms.rank(K9Save.K.KEY):
++		data.k9 = {"version": K9Save.VERSION, "prone": p.get_meta(&"k9_prone", false), "ack": p.get_meta(&"k9_ack", false)}
+@@ 302 0
++	if data.has("k9"):
++		stage.player.set_meta(&"k9_ack", data.k9.ack)
++		if data.k9.prone and stage.player.body.K9.active(stage.player.body):
++			stage.player.k9_prone = true
++			stage.player.apply_fitted_posture(stage.player.Posture.SUPINE, stage.player.global_position)
+@@ 522 1
++	K9Save.tag(row, item)
++	if item.kind in [Binding.Kind.VIBRATION_EGG, Binding.Kind.K9_TAIL]: row.egg_site = item.egg_site
+@@ 548 1
++	var item: = Binding.new(row.kind, row.level, row.advanced, row.get("k9_spec", ""))
+@@ 616 1
++		body._install_binding(slot, item, true)

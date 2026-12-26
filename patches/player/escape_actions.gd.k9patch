@@ -1,0 +1,4 @@
+@@ 86 0
++	if item and item.kind == Binding.Kind.K9_TAIL and body.hand_capacity == 0: return null
+@@ 99 0
++	if Body.K9.no_hands(body): return false

@@ -1,0 +1,12 @@
+@@ 86 0
++	# Reuse stock previews until dedicated models are supplied.
++	match kind:
++		Binding.Kind.K9_FRONT: kind = Binding.Kind.ARMBINDER
++		Binding.Kind.K9_HIND: kind = Binding.Kind.BELT
++		Binding.Kind.K9_TAIL: kind = Binding.Kind.VIBRATION_EGG
+@@ 1131 0
++	if Binding.K9Plus.is_plus(item): notes.text = Binding.K9Plus.hint(actor,selected,item)
+@@ 1204 0
++	if Binding.K9Plus.ready(item):
++		struggle.tooltip_text = notes.text
++		slip.tooltip_text = notes.text

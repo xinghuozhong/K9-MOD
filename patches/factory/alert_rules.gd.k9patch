@@ -1,0 +1,50 @@
+@@ 1 0
++
++const K9 = preload("res://mods/k9/distribution.gd")
++const K9Terms = preload("res://mods/k9/k9_terms.gd")
+@@ 47 0
++	var conflict := K9Terms.reason(key, selection)
++	if not conflict.is_empty(): return conflict
+@@ 79 2
++	if selection.get(K9Terms.KEY, 0) in [2,3]:
++		K9.opening(self,body,roll)
++	else:
++		apply_uniform(body, roll)
++		finish_order(body, roll)
+@@ 83 1
++func finish_order(body: Body, roll: RandomNumberGenerator, shoes_pending: = false, k9_start := false) -> void :
+@@ 95 1
++		if not order.has(pair[0]) or (k9_start and pair[0] == "harness"): continue
+@@ 130 1
++	elif value == 100 and not k9_start and not body.is_worn(Binding.SUIT_FRONT):
+@@ 135 0
++			if k9_start and (not item.k9_spec.is_empty() or item == body.binding_at(&"mouth")): continue
+@@ 366 0
++	if Body.K9.blocks(body,point): return
+@@ 525 0
++	if value < 100 and Body.K9.front(body) != Body.K9.hind(body):
++		K9.fit(body,self,rng)
++		return
+@@ 530 0
++		if Body.K9.blocks(body,point): continue
+@@ 535 0
++	if K9.eligible(body,value): vacant.append(K9.ENTRY)
+@@ 541 0
++		if K9.ENTRY in pool: j = -1
+@@ 542 0
++		if site == K9.ENTRY:
++			if K9.eligible(body,value):
++				K9.fit(body,self,rng)
++				return
++			continue
+@@ 585 1
++func add_random(body: Body, rng: RandomNumberGenerator, drone: bool, lock_added: = false, projectile_grade: = 0, allow_k9 := true) -> StringName:
++	if allow_k9 and value < 100 and Body.K9.front(body) != Body.K9.hind(body):
++		return K9.fit(body,self,rng)
+@@ 606 0
++		if Body.K9.blocks(body,point): continue
+@@ 617 0
++	if allow_k9 and K9.eligible(body,value):
++		candidates.append([K9.ENTRY,Binding.Kind.K9_FRONT])
+@@ 627 0
++	if choice[0] == K9.ENTRY: return K9.fit(body,self,rng)

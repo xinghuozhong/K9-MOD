@@ -1,0 +1,48 @@
+@@ 6 1
++enum Kind{BELT, FINE_BELT, BALL_GAG, BLINDFOLD, CROTCH_BELT, HANDCUFFS, HARNESS_GAG, COLLAR, LEATHER_ANKLE_CUFFS, TOE_CUFFS, HIGH_HEELS, ARMBINDER, SHOULDER_STRAP, REINFORCED_ARMBINDER, REINFORCEMENT_BELT, LATEX_SUIT, BIT_GAG, VIBRATION_RING, ROPE, FINE_ROPE, VIBRATION_EGG, FINGER_CUFFS, SHORT_ANKLE_SHACKLES, ANKLE_SHACKLES, UPPER_ROPE, TENSION_RING, TAPE_SEPARATE, TAPE_TOGETHER, CROTCH_ROPE, GARTER, CLOTH_GAG, CHASTITY_BELT, WAND, BEADS, X_GAG, OPENER, MUZZLE, CLOTH_WAD, MOUTH_PLUG, PLUG_CORE, BELL_RING, LATEX_SUIT_II, INSERT_WAND, JACKET, JACKET_BAND, BELL_COLLAR, ANAL_HOOK, PRAYER_ARMBINDER, ANKLE_STOCKS, PRAYER_BAG, K9_FRONT, K9_HIND, K9_TAIL}
++const K9Plus = preload("res://mods/k9/plus.gd")
++const K9Catalog = preload("res://mods/k9/catalog.gd")
++const K9_IDS := {Kind.K9_FRONT: K9Catalog.FRONT, Kind.K9_HIND: K9Catalog.HIND, Kind.K9_TAIL: K9Catalog.TAIL}
++var k9_spec := ""
+@@ 103 1
++const ACCESSORIES: = RINGS + [Kind.VIBRATION_EGG, Kind.K9_TAIL, Kind.GARTER, Kind.WAND, Kind.INSERT_WAND] + PULL_KINDS
+@@ 107 0
++	Kind.K9_FRONT: {"name": "K9 前爪套", "level": 4, "maximum": 350.0, "family": Family.LEATHER},
++	Kind.K9_HIND: {"name": "K9 后爪套", "level": 4, "maximum": 350.0, "family": Family.LEATHER},
++	Kind.K9_TAIL: {"name": "K9 尾巴", "level": 2, "maximum": 1.0, "ordinary_lock": false},
+@@ 229 0
++		if not k9_spec.is_empty(): return TYPES[kind].name + K9Catalog.PAWS[k9_spec].suffix
+@@ 303 0
++	if k9_spec == K9Catalog.PLUS: return K9Plus.target(slot)
+@@ 340 1
++		else: has_lock = value and kind not in [Kind.LATEX_SUIT_II, Kind.K9_TAIL] and family != Family.ROPE and not is_tape
+@@ 374 0
++	if K9_IDS.has(type): return 1.0
+@@ 379 1
++func _init(type: Kind, practice_level: = 0, advanced_belt: = false, spec := "") -> void :
+@@ 381 0
++	var maximum: float = TYPES[kind].maximum
++	if kind in [Kind.K9_FRONT, Kind.K9_HIND]:
++		k9_spec = spec if not spec.is_empty() else K9Catalog.STANDARD
++		maximum = K9Catalog.base_for(K9_IDS[kind], k9_spec)
++		if practice_level == 0: practice_level = K9Catalog.PAWS[k9_spec].level
+@@ 382 1
++	var base: float = maximum * durability_scale(kind) * (1.0 + Terms.factor("tough") if not is_accessory else 1.0)
+@@ 392 1
++	if kind in [Kind.VIBRATION_RING, Kind.VIBRATION_EGG, Kind.K9_TAIL, Kind.WAND, Kind.INSERT_WAND]: motor = Motor.new(level, kind in [Kind.WAND, Kind.INSERT_WAND])
+@@ 490 0
++	K9Plus.protect(self)
+@@ 493 0
++	if K9Plus.ready(self): return 0.0
+@@ 526 0
++	if k9_spec == K9Catalog.PLUS: return false
+@@ 566 0
++	K9Plus.protect(self)
+@@ 587 0
++		K9Plus.protect(self)
+@@ 596 0
++	K9Plus.protect(self)
+@@ 626 0
++	if k9_spec == K9Catalog.PLUS:
++		if method in [Method.UNTIE, Method.CUT, Method.OIL]: return false
++		if method in [Method.STRUGGLE, Method.SLIP] and K9Plus.ready(self): return false

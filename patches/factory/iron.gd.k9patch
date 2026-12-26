@@ -1,0 +1,15 @@
+@@ 241 1
++func _fit(allow_k9 := true) -> bool:
+@@ 245 1
++	var point: StringName = encounter.alert.add_random(body, rng, false, upgrade >= 3, grade, allow_k9)
+@@ 247 0
++	if piece and not piece.k9_spec.is_empty(): return true
+@@ 250 0
++	return false
+@@ 256 2
++			var fitted_paw := _fit()
++			_fit(not fitted_paw)
+@@ 259 1
++			if encounter.alert.value < 100 and Actor.Body.K9.hind(actor.body) and not Actor.Body.K9.front(actor.body):
++				_fit()
++			elif actor.body.can_wear_armbinder():

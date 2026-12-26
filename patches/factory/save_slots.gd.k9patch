@@ -1,0 +1,7 @@
+@@ 1 0
++const K9Save = preload("res://mods/k9/save_codec.gd")
+@@ 580 0
++	if not K9Save.decode(data):
++		return {"error": "K9 装备或存档版本不兼容，原文件已保留", "incompatible": true}
+@@ 624 1
++	if data.is_empty() or read(slot).get("incompatible", false): return false

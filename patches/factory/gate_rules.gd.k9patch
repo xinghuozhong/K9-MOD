@@ -1,0 +1,2 @@
+@@ 109 1
++		Rule.FREE_FEET: ok = not body.feet_bound and not body.ankles_together and not Actor.Body.K9.no_feet(body)

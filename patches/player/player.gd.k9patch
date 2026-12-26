@@ -1,0 +1,62 @@
+@@ 415 0
++var k9_prone: bool:
++	get: return get_meta(&"k9_prone", false)
++	set(value): set_meta(&"k9_prone", value)
++
++func k9_lie_down() -> void:
++	if not Body.K9.can_lie_down(self): return
++	var at := _posture_center(Posture.SUPINE, marker.global_rotation)
++	if at == Vector2.INF:
++		action_reported.emit("空间不足，无法趴下", &"blocked")
++		return
++	_interrupt_movement()
++	k9_prone = true
++	apply_fitted_posture(Posture.SUPINE, at)
++
+@@ 511 0
++	add_child(preload("res://mods/k9/ending.gd").new())
+@@ 575 0
++	Body.K9.sync_posture(self)
+@@ 1262 0
++	if k9_prone: return value == Posture.SUPINE
++	if value == Posture.STANDING and Body.K9.no_feet(body): return false
++	if posture == Posture.SITTING and value == Posture.CROUCHING and Body.K9.active(body): return true
+@@ 1318 0
++	if k9_prone:
++		if value == Posture.SUPINE and can_request_posture(value):
++			k9_prone = false
++			posture_changed.emit(posture)
++		return
++	if value == Posture.STANDING and Body.K9.no_feet(body):
++		action_reported.emit("后爪套限制站立", &"blocked")
++		return
+@@ 1447 0
++	if value == Posture.STANDING and Body.K9.no_feet(body): value = Posture.SITTING
++	if value != Posture.SUPINE and k9_prone: k9_prone = false
+@@ 1502 0
++	if Body.K9.contact_blocked(body, profile): return false
+@@ 1644 0
++	if Body.K9.contact_blocked(body, profile): return 0
++	if pose == Posture.SUPINE and profile == &"mouth" and Body.K9.active(body): return supported_heights(Item.Height.LOW)
+@@ 1679 0
++	if k9_prone: return -1
+@@ 2053 0
++	if k9_prone: return 0.0
+@@ 2056 0
++	var divisor := Body.K9.pace_divisor(self)
++	if divisor > 0.0:
++		posture_speed *= POSTURE_MOVEMENT[Posture.SUPINE].move / POSTURE_MOVEMENT[posture].move / divisor
++		penalty = 0
+@@ 2059 0
++	if k9_prone: return Vector2.ZERO
+@@ 2500 0
++	var prone := Body.K9.active(body)
++	if prone: landing = Posture.SUPINE
+@@ 2502 0
++	if prone and posture == Posture.SUPINE:
++		k9_prone = true
++		posture_changed.emit(posture)
+@@ 2674 0
++	if k9_prone:
++		_rest(delta)
++		return

@@ -1,0 +1,44 @@
+@@ 1 0
++
++const K9 = preload("res://mods/k9/actions.gd")
+@@ 435 1
++	get: return not K9.no_feet(self) and forefoot_binding_count == 0 and not wearing_heels
+@@ 486 0
++	if K9.blocks(self, slot): return true
+@@ 514 0
++	if K9.present(self): return false
+@@ 517 0
++	if K9.present(self): return
+@@ 542 0
++	if K9.front(self): return binding_at(&"armbinder").display_name
+@@ 569 0
++	if K9.front(self): return false
+@@ 582 0
++	if K9.front(self): return K9.covers_arm(slot)
+@@ 586 0
++	if K9.front(self): return false
+@@ 590 0
++	if K9.front(self): return {}
+@@ 723 1
++	if item.kind in [Binding.Kind.ANAL_HOOK, Binding.Kind.BEADS, Binding.Kind.INSERT_WAND, Binding.Kind.VIBRATION_EGG, Binding.Kind.K9_TAIL] and inner_cover(): return false
+@@ 745 0
++	if Binding.K9_IDS.has(kind): return Terms.rank("k9_mode") > 0
+@@ 865 1
++		var saved: = Binding.new(item.kind, item._practice_level, item.advanced, item.k9_spec)
+@@ 925 1
++		if saved.kind == Binding.Kind.GARTER or Binding.K9_IDS.has(saved.kind): continue
++		if K9.blocks(self, point) or (saved.upper_rope and K9.front(self)): continue
+@@ 1055 0
++	if K9.front(self): return false
+@@ 1284 1
++func _install_binding(slot: StringName, item: Binding, restoring := false) -> bool:
++	if not K9.accepts(self, slot, item, restoring): return false
+@@ 1307 1
++	if (item.kind in [Binding.Kind.VIBRATION_EGG, Binding.Kind.K9_TAIL]) != (slot in Binding.EGG_SLOTS): return false
+@@ 1384 0
++	var worn := binding_at(slot)
++	if worn and (worn.k9_spec == Binding.K9Catalog.PLUS or (worn.kind == Binding.Kind.K9_TAIL and hand_capacity == 0)): return false
+@@ 1472 1
++	if method == Binding.Method.STRUGGLE and is_worn(&"armbinder") and not K9.front(self):
+@@ 1588 0
++	if target.k9_spec == Binding.K9Catalog.PLUS: cap = minf(cap, maxf(0.0, remaining - Binding.K9Plus.FLOOR))

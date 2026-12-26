@@ -1,0 +1,15 @@
+@@ 11 0
++const Plus = Binding.K9Plus
+@@ 98 0
++	var paw := Plus.candidate(self,actor)
++	if paw: return paw
+@@ 106 0
++	var paw := Plus.candidate(self,actor)
++	if paw: return "卸下前爪套 Plus" if paw == Plus.FRONT else "卸下后爪套 Plus"
+@@ 121 0
++	if Plus.is_plus(actor.body.binding_at(slot)): return Plus.can_finish(self,actor,slot)
+@@ 155 0
++	if Plus.is_plus(actor.body.binding_at(slot)): return Plus.can_finish(self,actor,slot)
+@@ 167 0
++	if Plus.is_plus(actor.body.binding_at(slot)):
++		return not restoring and Plus.finish(self,actor,slot)

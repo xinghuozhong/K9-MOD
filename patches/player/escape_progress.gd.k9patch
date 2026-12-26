@@ -1,0 +1,3 @@
+@@ 74 2
++	if OS.has_feature("windows") and OS.has_feature("public_release") and OS.get_environment("K9_TEST_SAVE") != "isolated":
++		return windows_prefix("user://", OS.get_executable_path().get_base_dir().path_join("Saves-K9-fix4"))

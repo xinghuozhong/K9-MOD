@@ -1,0 +1,13 @@
+@@ 431 1
++	var rules := _custody_rules()
++	if Terms.rank("k9_mode"): Alert.K9.prepare_custody(actor.body,rules,rng,false)
++	rules.apply_uniform(actor.body, rng, true)
+@@ 751 0
++	if not check_decoy and Terms.rank("k9_mode"):
++		preload("res://mods/k9/equipment.gd").retire_snapshot(self)
+@@ 1594 2
++			if Terms.rank("k9_mode"):
++				_fitting_slots = Alert.K9.custody_slots(actor.body,_custody_rules(),rng,_carrier.iron)
++			else:
++				if _carrier.iron: actor.body.fit_iron_suit()
++				_fitting_slots = _custody_rules().uniform_slots(actor.body, rng, true)

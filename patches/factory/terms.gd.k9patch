@@ -1,0 +1,7 @@
+@@ 1 0
++
++const K9Terms = preload("res://mods/k9/k9_terms.gd")
+@@ 4 0
++	K9Terms.KEY: K9Terms.RULE,
+@@ 119 1
++	if not data is Dictionary or not K9Terms.compatible(data): return false

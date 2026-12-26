@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.k9patch text eol=lf whitespace=-trailing-space
+*.csv text eol=lf
+*.cs text eol=lf
+*.gd text eol=lf
+*.py text eol=lf
+*.txt text eol=lf

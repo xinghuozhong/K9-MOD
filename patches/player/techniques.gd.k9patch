@@ -1,0 +1,2 @@
+@@ 82 0
++	if move == Move.KICK and actor.body.K9.no_feet(actor.body): return false
